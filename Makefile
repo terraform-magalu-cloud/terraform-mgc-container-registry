@@ -1,4 +1,4 @@
-.PHONY: all help init plan apply apply-auto-approve destroy clean fmt validate docs pre-commit test test-unit test-integration test-full test-image
+.PHONY: all help init plan apply apply-auto-approve destroy clean fmt validate docs update-badges pre-commit test test-unit test-integration test-full test-image
 
 # Define o diretório onde os comandos do terraform serão executados.
 # Padrões: examples/default e examples/complete
@@ -21,7 +21,8 @@ help:
 	@echo "  make apply            Aplica as mudanças nos exemplos ($(DIR) e $(DIR2))"
 	@echo "  make apply-auto-approve Aplica as mudanças nos exemplos sem confirmação manual"
 	@echo "  make destroy          Destrói recursos criados pelos exemplos"
-	@echo "  make docs             Atualiza a documentação via terraform-docs"
+	@echo "  make docs             Atualiza os badges em docs/.header.md e gera a documentação via terraform-docs"
+	@echo "  make update-badges    Sincroniza as versões do Terraform e MGC nos badges a partir de versions.tf"
 	@echo "  make pre-commit       Executa o pre-commit hooks em todos os arquivos"
 	@echo "  make test             Executa os testes nativos do Terraform (terraform test)"
 	@echo "  make test-image       Testa login, push e pull de imagem de container no registry criado"
@@ -126,7 +127,22 @@ pre-commit:
 	@echo "Executando pre-commit hooks..."
 	pre-commit run --all-files
 
-docs:
+update-badges:
+	@echo "Atualizando versões nos badges em docs/.header.md a partir de versions.tf..."
+	@python3 -c '\
+	import re, urllib.parse; \
+	content = open("versions.tf").read(); \
+	tf_ver = re.search(r"required_version\s*=\s*\"([^\"]+)\"", content).group(1); \
+	mgc_ver = re.search(r"mgc\s*=\s*\{[^}]*version\s*=\s*\"([^\"]+)\"", content, re.DOTALL).group(1); \
+	tf_encoded = urllib.parse.quote(tf_ver, safe=""); \
+	mgc_encoded = urllib.parse.quote(mgc_ver, safe=""); \
+	header = open("docs/.header.md").read(); \
+	header = re.sub(r"\[!\[Terraform Version\]\([^)]+\)\]", f"[![Terraform Version](https://img.shields.io/badge/Terraform-{tf_encoded}-623CE4.svg?logo=terraform&style=flat-square)]", header); \
+	header = re.sub(r"\[!\[MGC Version\]\([^)]+\)\]", f"[![MGC Version](https://img.shields.io/badge/MGC%20Provider-{mgc_encoded}-0086FF.svg?style=flat-square)]", header); \
+	open("docs/.header.md", "w").write(header); \
+	print(f"-> Badges atualizados com Terraform: {tf_ver} | MGC Provider: {mgc_ver}")'
+
+docs: update-badges
 	@echo "Gerando documentação com terraform-docs..."
 	terraform-docs .
 	@if [ -d "$(DIR)" ]; then cd $(DIR) && terraform-docs markdown table --output-file README.md . && cd -; fi
