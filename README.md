@@ -22,7 +22,7 @@ This module is maintained by the community. If you want to contribute, check our
 
 | Name | Version |
 |------|---------|
-| <a name="provider_mgc"></a> [mgc](#provider\_mgc) | 0.56.0 |
+| <a name="provider_mgc"></a> [mgc](#provider\_mgc) | >= 0.56.0 |
 
 ## Modules
 
