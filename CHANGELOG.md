@@ -4,6 +4,14 @@ All notable changes to this project will be documented in this file.
 
 ## 1.0.0 (2026-11-28)
 
+
+### Features
+
+* add update-badges target to Makefile and integrate into docs generation ([c3a324b](https://github.com/terraform-magalu-cloud/terraform-mgc-container-registry/commit/c3a324b644b18c0ca2fe76d99e6cadb4625d4995))
+* **container-registry:** implement initial production module for magalu cloud ([49afc75](https://github.com/terraform-magalu-cloud/terraform-mgc-container-registry/commit/49afc75f4efd09a0464cf19f6530bcb66fb36313))
+
+## 1.0.0 (2026-11-28)
+
 ### Features
 
 * **container-registry:** implement initial production module for magalu cloud ([49afc75](https://github.com/terraform-magalu-cloud/terraform-mgc-container-registry/commit/49afc75f4efd09a0464cf19f6530bcb66fb36313))
