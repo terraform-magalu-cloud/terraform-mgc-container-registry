@@ -34,7 +34,7 @@
 | <a name="input_region"></a> [region](#input\_region) | Magalu Cloud region | `string` | `"br-se1"` | no |
 | <a name="input_registry_name"></a> [registry\_name](#input\_registry\_name) | Name of the container registry | `string` | `"my-complete-registry"` | no |
 | <a name="input_scan_repository_id"></a> [scan\_repository\_id](#input\_scan\_repository\_id) | Optional repository UUID to scan. Must be a repository that exists inside this registry. Default is null. | `string` | `null` | no |
-| <a name="input_scan_tag"></a> [scan\_tag](#input\_scan\_tag) | Optional tag or digest of the image to scan. Default is null. | `string` | `null` | no |
+| <a name="input_scan_tag"></a> [scan\_tag](#input\_scan\_tag) | Optional tag or digest of the image to scan. Default is null. | `string` | `"latest"` | no |
 
 ## Outputs
 
